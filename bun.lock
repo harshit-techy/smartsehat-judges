@@ -1,0 +1,15 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "smartsehat-demo",
+      "dependencies": {
+        "postgres": "^3.4.10",
+      },
+    },
+  },
+  "packages": {
+    "postgres": ["postgres@3.4.10", "", {}, "sha512-BqCyGqTstLoPKOVRaSRpMfxqyLo7vT0Emnj2w+qUBXoMotWHHj9Vau7+7zYkqaY6OgNAJHGxo59OrcUnOqqJnQ=="],
+  }
+}

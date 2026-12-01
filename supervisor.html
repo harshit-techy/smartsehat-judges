@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f7f3">
+  <meta name="description" content="Compare attendance, meal service and growth check follow-up across three fictional SmartSehat demo centres.">
+  <title data-i18n>Supervisor view | SmartSehat</title>
+  <link rel="icon" href="assets/centrebook-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="supervisor.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="i18n.js" defer></script>
+  <script src="pwa.js" defer></script>
+  <script src="cloud-sync.js" defer></script>
+  <script src="supervisor.js" type="module"></script>
+  <link rel="stylesheet" href="workspace.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n>Skip to the supervisor view</a>
+  <header class="site-header">
+    <div class="shell masthead">
+      <a class="brand" href="index.html">
+        <img src="assets/centrebook-mark.svg" width="36" height="36" alt="">
+        <span>SmartSehat</span>
+      </a>
+      <nav aria-label="SmartSehat workspace" data-i18n-aria-label>
+        <a href="dashboard.html" data-i18n>Dashboard</a>
+        <a href="register.html" data-i18n>Register</a>
+        <a href="planner.html" data-i18n>Kitchen planner</a>
+        <a href="service.html" data-i18n>Service board</a>
+        <a href="supervisor.html" aria-current="page" data-i18n>Demo: supervisor view</a>
+      </nav>
+      <div class="workspace-header-controls">
+        <a class="demo-note" href="#demo-privacy" data-i18n>Fictional demo data</a>
+        <label class="workspace-language" hidden>
+          <span data-i18n>Language</span>
+          <select id="language-picker">
+            <option value="en" lang="en">English</option>
+            <option value="or" lang="or">ଓଡ଼ିଆ</option>
+            <option value="hi" lang="hi">हिन्दी</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="shell" tabindex="-1">
+    <div class="workspace-update" id="workspace-update" role="status" hidden>
+      <span data-i18n>New version ready</span>
+      <button type="button" data-i18n>Reload to update</button>
+    </div>
+    <p class="workspace-status" id="workspace-status" role="status" hidden></p>
+    <noscript>
+      <p class="workspace-fallback"><span data-i18n>This read-only sample is available with JavaScript off. Turn it on to mark attendance, save records, or change language.</span> <a href="sample.html" data-i18n>Read the sample session</a></p>
+    </noscript>
+    <p class="language-unavailable" id="language-unavailable" role="status" hidden data-i18n>The selected language is unavailable. This page is shown in English.</p>
+    <h1 data-i18n>Supervisor view</h1>
+    <p class="intro" data-i18n>Review attendance, meal follow-up and growth checks across three sample centres.</p>
+
+    <div id="centre-review" hidden>
+      <section class="support-summary" aria-labelledby="support-title">
+        <div class="report-day">
+          <label for="report-date" data-i18n>Reporting day</label>
+          <select id="report-date"></select>
+        </div>
+        <div class="first-centre" aria-live="polite">
+          <h2 id="support-title" data-i18n>First centre to contact</h2>
+          <p id="priority-centre"></p>
+          <p id="priority-reason"></p>
+        </div>
+      </section>
+
+      <section class="coverage" aria-labelledby="coverage-title">
+        <h2 id="coverage-title" data-i18n>Centre coverage</h2>
+        <p class="table-order" id="coverage-order" data-i18n>Sorted by urgent meals, repeated gaps, outstanding checks, then meals without a confirmed full portion.</p>
+        <p class="scroll-hint" id="scroll-hint" hidden data-i18n>Scroll the table to see all counts.</p>
+        <div class="table-scroll" id="coverage-scroll" role="region" aria-label="Scrollable centre coverage table" data-i18n-aria-label>
+          <table aria-describedby="coverage-order">
+            <caption class="sr-only" id="coverage-caption" data-i18n>Centre coverage for the reporting day</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-i18n>Centre and reason</th>
+                <th scope="col"><span data-i18n>Present</span><br><span data-i18n>of enrolled</span></th>
+                <th scope="col"><span data-i18n>Full meals</span><br><span data-i18n>of present</span></th>
+                <th scope="col"><span data-i18n>Gaps closed</span><br><span data-i18n>same day</span></th>
+                <th scope="col" data-i18n>Open alerts</th>
+                <th scope="col"><span data-i18n>Checks done</span><br><span data-i18n>of due</span></th>
+              </tr>
+            </thead>
+            <tbody id="centre-rows"></tbody>
+          </table>
+        </div>
+        <p class="metric-note" data-i18n>Meal and check counts use roll call. A gap closes when a partial or missed meal is followed by a confirmed full portion that day.</p>
+        <p class="metric-note" data-i18n>Growth checks are screening aids. Follow programme referral guidance so clinical staff can assess and diagnose.</p>
+      </section>
+
+      <section class="review" aria-labelledby="review-title">
+        <h2 id="review-title" data-i18n>Review list</h2>
+        <p data-i18n>Children with at least two consecutive logged gaps. Today’s missed meals take priority as Urgent.</p>
+        <p id="review-empty" hidden data-i18n>No children in Review for this day.</p>
+        <table id="review-table">
+          <caption class="sr-only" data-i18n>Fictional child codes flagged for review</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-i18n>Centre</th>
+              <th scope="col" data-i18n>Child code</th>
+              <th scope="col" data-i18n>Gaps in a row</th>
+            </tr>
+          </thead>
+          <tbody id="review-rows"></tbody>
+        </table>
+      </section>
+    </div>
+
+    <section class="privacy" id="demo-privacy" aria-labelledby="privacy-title">
+      <div>
+        <h2 id="privacy-title" data-i18n>Your demo session</h2>
+        <p data-i18n>Use fictional demo data only. Erasing clears saved changes for this browser, including its database copy when connected. The sample centre reports stay available.</p>
+      </div>
+      <button id="erase-demo" type="button" hidden data-i18n>Erase my demo session</button>
+      <p id="erase-status" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

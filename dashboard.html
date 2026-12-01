@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F1F7F3">
+  <meta name="description" content="SmartSehat’s Anganwadi dashboard for meal service, attendance and child records.">
+  <title data-i18n>SmartSehat | Dashboard</title>
+  <link rel="icon" href="assets/centrebook-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/ortica-linear-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="i18n.js" defer></script>
+  <script src="pwa.js" defer></script>
+  <script src="kitchen-model.js" defer></script>
+  <script src="growth-lms.js" defer></script>
+  <script src="growth-standards.js" defer></script>
+  <script src="centrebook-data.js" defer></script>
+  <script src="cloud-sync.js" defer></script>
+  <script src="dashboard.js" defer></script>
+  <link rel="stylesheet" href="workspace.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n>Skip to dashboard</a>
+  <header class="site-header">
+    <div class="masthead">
+      <a class="brand" href="index.html">
+        <img src="assets/centrebook-mark.svg" width="36" height="36" alt="">
+        <span>SmartSehat</span>
+      </a>
+      <nav class="workspace-nav" aria-label="SmartSehat">
+        <a href="dashboard.html" aria-current="page" data-i18n>Dashboard</a>
+        <a href="register.html" data-i18n>Register</a>
+        <a href="planner.html" data-i18n>Kitchen planner</a>
+        <a href="service.html" data-i18n>Service board</a>
+        <a href="supervisor.html" data-i18n>Demo: supervisor view</a>
+      </nav>
+      <div class="workspace-header-controls">
+        <a class="demo-note" href="supervisor.html#demo-privacy" data-i18n>Fictional demo data</a>
+        <label class="workspace-language" hidden>
+          <span data-i18n>Language</span>
+          <select id="language-picker">
+            <option value="en" lang="en">English</option>
+            <option value="or" lang="or">ଓଡ଼ିଆ</option>
+            <option value="hi" lang="hi">हिन्दी</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="dashboard" tabindex="-1">
+    <div class="workspace-update" id="workspace-update" role="status" hidden>
+      <span data-i18n>New version ready</span>
+      <button type="button" data-i18n>Reload to update</button>
+    </div>
+    <p class="workspace-status" id="workspace-status" role="status" hidden></p>
+    <noscript>
+      <p class="workspace-fallback"><span data-i18n>This read-only sample is available with JavaScript off. Turn it on to mark attendance, save records, or change language.</span> <a href="sample.html" data-i18n>Read the sample session</a></p>
+    </noscript>
+    <p class="language-unavailable" id="language-unavailable" role="status" hidden data-i18n>The selected language is unavailable. This page is shown in English.</p>
+    <section class="follow-panel" aria-labelledby="follow-title">
+      <div class="workspace-loading" role="status" hidden><span data-i18n>Loading attendance priorities…</span><span aria-hidden="true"></span><span aria-hidden="true"></span></div>
+      <header class="dashboard-heading">
+        <div>
+          <h1 id="follow-title" data-i18n>Today’s priorities</h1>
+          <p class="dashboard-thesis" data-i18n>Roll call triggers everything due today.</p>
+        </div>
+        <span class="demo-date"><span data-i18n>Fixed demo day for rehearsal</span> <time id="session-date" datetime="2026-11-26">Thursday, 26 November 2026</time></span>
+      </header>
+      <p id="priority-summary" class="priority-summary" role="status" aria-atomic="true"></p>
+      <ul id="follow-up-list" class="follow-list" role="list"></ul>
+      <p id="follow-up-empty" class="empty-note" hidden></p>
+      <div class="priority-actions">
+        <a class="plain-link" href="register.html" data-i18n>Open register</a>
+        <button class="glossary-button" id="open-glossary" type="button" hidden data-i18n>What do these mean?</button>
+      </div>
+    </section>
+
+    <p id="dashboard-notice" class="notice" role="status" hidden></p>
+
+    <section class="service-tray" aria-labelledby="tray-title">
+      <div class="workspace-loading" role="status" hidden><span data-i18n>Loading portion counts…</span><span aria-hidden="true"></span><span aria-hidden="true"></span></div>
+      <header class="tray-heading">
+        <h2 id="tray-title" data-i18n>Portion ledger</h2>
+        <p id="service-headcount"></p>
+      </header>
+
+      <ol class="service-stages" aria-label="Portions at each stage" data-i18n-aria-label>
+        <li class="stage stage-planned">
+          <div class="stage-content">
+            <h3 data-i18n>Can cook</h3>
+            <p class="stage-count" id="planned-count">–</p>
+            <p class="stage-detail" id="planned-detail" data-i18n>Next batch preview</p>
+          </div>
+          <div class="stage-measure" aria-hidden="true"><span id="planned-meter"></span></div>
+        </li>
+        <li class="stage stage-prepared">
+          <div class="stage-content">
+            <h3 data-i18n>Cooked and recorded</h3>
+            <p class="stage-count" id="prepared-count">–</p>
+            <p class="stage-detail" id="prepared-detail" data-i18n>Portions saved by the kitchen</p>
+          </div>
+          <div class="stage-measure" aria-hidden="true"><span id="prepared-meter"></span></div>
+        </li>
+        <li class="stage stage-confirmed">
+          <div class="stage-content">
+            <h3 data-i18n>Full portions served</h3>
+            <p class="stage-count" id="full-count">–</p>
+            <p class="stage-detail" data-i18n>Full portions logged for children</p>
+          </div>
+          <div class="stage-measure" aria-hidden="true"><span id="full-meter"></span></div>
+        </li>
+      </ol>
+      <p class="sr-only" id="service-scale"></p>
+
+      <div class="tray-outcomes">
+        <dl class="outcome-counts" aria-label="Other meal outcomes" data-i18n-aria-label>
+          <div class="outcome-partial"><dt data-i18n>Partial</dt><dd id="partial-count">–</dd></div>
+          <div class="outcome-missed"><dt data-i18n>Missed</dt><dd id="missed-count">–</dd></div>
+          <div class="outcome-unlogged"><dt data-i18n>No meal record</dt><dd id="unlogged-count">–</dd></div>
+        </dl>
+        <a class="action-link service-link" href="service.html"><span data-i18n>Log meal outcomes</span><span class="action-mark" aria-hidden="true"></span></a>
+      </div>
+
+      <div class="recovery" id="recovery">
+        <div class="recovery-copy">
+          <p class="recovery-title" id="recovery-title" data-i18n>Gaps closed today</p>
+          <p data-i18n>Confirming a full portion closes a partial or missed meal from earlier that day.</p>
+        </div>
+        <ul class="recovery-list" id="recovery-list" aria-label="Meal gaps closed today" hidden data-i18n-aria-label></ul>
+      </div>
+    </section>
+
+    <section class="attendance-strip" aria-labelledby="attendance-title">
+      <h2 id="attendance-title" data-i18n>Today’s attendance</h2>
+      <dl class="attendance-counts">
+        <div><dt data-i18n>Present</dt><dd id="present-count">–</dd></div>
+        <div><dt data-i18n>Absent</dt><dd id="absent-count">–</dd></div>
+        <div><dt data-i18n>Not marked</dt><dd id="unmarked-count">–</dd></div>
+      </dl>
+      <a class="plain-link" href="register.html" data-i18n>Mark attendance</a>
+    </section>
+
+    <details class="waiting-panel" id="waiting-panel" hidden>
+      <summary id="waiting-title" data-i18n>Waiting for next visit</summary>
+      <ul id="waiting-list" class="follow-list" role="list"></ul>
+    </details>
+
+    <div class="dashboard-grid">
+      <section class="growth-panel" aria-labelledby="growth-title">
+      <div class="workspace-loading" role="status" hidden><span data-i18n>Loading growth chart…</span><span aria-hidden="true"></span><span aria-hidden="true"></span></div>
+        <header class="growth-heading">
+          <h2 id="growth-title" data-i18n>Growth history</h2>
+          <label class="child-choice">
+            <span class="sr-only" data-i18n>Child</span>
+            <select id="growth-child" disabled><option data-i18n>Choose a child</option></select>
+          </label>
+        </header>
+        <div class="growth-reading">
+          <p id="growth-latest" class="growth-latest" role="status" aria-atomic="true" data-i18n>No measurement selected</p>
+          <fieldset class="measure-toggle">
+            <legend class="sr-only" data-i18n>Measurement</legend>
+            <label><input name="measure" type="radio" value="height" checked><span data-i18n>Height</span></label>
+            <label><input name="measure" type="radio" value="weight"><span data-i18n>Weight</span></label>
+          </fieldset>
+        </div>
+        <div id="growth-plot" class="growth-plot" hidden>
+          <canvas id="growth-chart" aria-hidden="true"></canvas>
+          <ul id="growth-reference-key" class="growth-reference-key" aria-label="WHO chart lines" hidden data-i18n-aria-label>
+            <li><span class="growth-key-median" aria-hidden="true"></span><span data-i18n>Median</span></li>
+            <li><span class="growth-key-low" aria-hidden="true"></span>−2 z</li>
+            <li><span class="growth-key-very-low" aria-hidden="true"></span>−3 z</li>
+          </ul>
+          <p id="growth-reference-note" class="growth-note"></p>
+        </div>
+        <details id="growth-records" class="growth-records" hidden>
+          <summary data-i18n>View measurement records</summary>
+          <table class="growth-table">
+            <caption id="growth-caption" class="sr-only" data-i18n>Recorded measurements</caption>
+            <thead><tr><th scope="col" data-i18n>Date</th><th scope="col" data-i18n>Height (cm)</th><th scope="col" data-i18n>Weight (kg)</th><th scope="col" data-i18n>Screening status</th></tr></thead>
+            <tbody id="growth-table-body"></tbody>
+          </table>
+        </details>
+        <p class="growth-note" data-i18n>Screening aid. Not a diagnosis. Follow your programme's referral protocol.</p>
+      </section>
+
+      <section class="meals-panel" aria-labelledby="meals-title">
+        <header class="meals-heading">
+          <h2 id="meals-title" data-i18n>Recent meal records</h2>
+          <p data-i18n>Portion outcomes on the latest recorded dates</p>
+        </header>
+        <ul class="meal-legend" aria-label="Meal outcome key" data-i18n-aria-label>
+          <li><span class="meal-full" aria-hidden="true"></span><span data-i18n>Full</span></li>
+          <li><span class="meal-partial" aria-hidden="true"></span><span data-i18n>Partial</span></li>
+          <li><span class="meal-missed" aria-hidden="true"></span><span data-i18n>Missed</span></li>
+          <li id="meal-unrecorded-key" hidden><span class="meal-unrecorded" aria-hidden="true"></span><span data-i18n>No record</span></li>
+        </ul>
+        <ul id="meal-history" class="meal-history" aria-label="Meals by date" data-i18n-aria-label></ul>
+        <p id="meals-empty" class="empty-note" hidden data-i18n>No meals have been recorded.</p>
+      </section>
+    </div>
+
+    <section class="menu-board" id="menu-board" aria-labelledby="menu-title">
+      <header class="menu-heading">
+        <h2 id="menu-title" data-i18n>Compare menus</h2>
+        <p id="plan-basis" data-i18n>Preview from the pantry and attendance.</p>
+      </header>
+
+      <fieldset class="menu-options" id="menu-options" aria-describedby="plan-basis">
+        <legend class="sr-only" data-i18n>Menu to preview</legend>
+        <label>
+          <input name="preview-menu" type="radio" value="rice-dal">
+          <span class="menu-row">
+            <span class="menu-name" data-i18n>Rice &amp; dal</span>
+            <span class="menu-total" id="rice-plan-count" aria-hidden="true">–</span>
+            <span class="sr-only" id="rice-plan-reading"></span>
+          </span>
+        </label>
+        <label>
+          <input name="preview-menu" type="radio" value="mixed" checked>
+          <span class="menu-row">
+            <span class="menu-name" data-i18n>Mixed menu</span>
+            <span class="menu-total" id="mixed-plan-count" aria-hidden="true">–</span>
+            <span class="sr-only" id="mixed-plan-reading"></span>
+          </span>
+        </label>
+      </fieldset>
+
+      <div class="menu-results" id="menu-results" role="status" aria-atomic="true">
+        <p class="menu-summary" id="menu-summary"></p>
+        <p class="portion-batches" id="portion-batches" hidden></p>
+        <p class="restock-note" id="plan-restock"></p>
+      </div>
+
+      <a class="action-link planner-link" id="kitchen-plan-link" href="planner.html"><span data-i18n>Kitchen planner (optional)</span><span class="action-mark" aria-hidden="true"></span></a>
+    </section>
+  </main>
+
+  <dialog class="glossary" id="glossary" aria-labelledby="glossary-title">
+    <h2 id="glossary-title" data-i18n>What do these mean?</h2>
+    <dl>
+      <dt data-i18n>Not marked</dt><dd data-i18n>Attendance has yet to be recorded for the child.</dd>
+      <dt data-i18n>No meal record</dt><dd data-i18n>The child is present and today’s meal has yet to be recorded.</dd>
+      <dt data-i18n>Can cook</dt><dd data-i18n>How many portions the kitchen can make with the stock on hand.</dd>
+      <dt data-i18n>Cooked and recorded</dt><dd data-i18n>Staff saved how many portions were made.</dd>
+      <dt data-i18n>Full portion served</dt><dd data-i18n>Staff confirmed that the child received a full portion.</dd>
+      <dt data-i18n>Gap closed today</dt><dd data-i18n>Staff first recorded a partial or missed meal, then confirmed a full portion for the same day.</dd>
+    </dl>
+    <form method="dialog"><button class="glossary-button" autofocus data-i18n>Close</button></form>
+  </dialog>
+</body>
+</html>

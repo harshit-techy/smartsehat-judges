@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F1F7F3">
+  <meta name="description" content="Record portions served to children in SmartSehat's fictional Anganwadi demo.">
+  <title data-i18n>SmartSehat | Service board</title>
+  <link rel="icon" href="assets/centrebook-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="service.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="i18n.js" defer></script>
+  <script src="pwa.js" defer></script>
+  <script src="kitchen-model.js" defer></script>
+  <script src="centrebook-data.js" defer></script>
+  <script src="cloud-sync.js" defer></script>
+  <script src="service.js" defer></script>
+  <link rel="stylesheet" href="workspace.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n>Skip to service board</a>
+  <aside class="rail">
+    <a class="brand" href="index.html">
+      <img src="assets/centrebook-mark.svg" width="32" height="32" alt="">
+      <span><strong>SmartSehat</strong><small data-i18n>Anganwadi workspace</small></span>
+    </a>
+    <nav class="workspace-nav" aria-label="SmartSehat">
+      <a href="dashboard.html" data-i18n>Dashboard</a>
+      <a href="register.html" data-i18n>Register</a>
+      <a href="planner.html" data-i18n>Kitchen planner</a>
+      <a href="service.html" aria-current="page" data-i18n>Service board</a>
+      <a href="supervisor.html" data-i18n>Demo: supervisor view</a>
+    </nav>
+    <p class="rail-note"><a href="supervisor.html#demo-privacy" data-i18n>Fictional demo data</a></p>
+    <label class="workspace-language" hidden>
+      <span data-i18n>Language</span>
+      <select id="language-picker">
+        <option value="en" lang="en">English</option>
+        <option value="or" lang="or">ଓଡ଼ିଆ</option>
+        <option value="hi" lang="hi">हिन्दी</option>
+      </select>
+    </label>
+  </aside>
+
+  <main id="main" tabindex="-1">
+    <div class="workspace-update" id="workspace-update" role="status" hidden>
+      <span data-i18n>New version ready</span>
+      <button type="button" data-i18n>Reload to update</button>
+    </div>
+    <p class="workspace-status" id="workspace-status" role="status" hidden></p>
+    <noscript>
+      <p class="workspace-fallback"><span data-i18n>This read-only sample is available with JavaScript off. Turn it on to mark attendance, save records, or change language.</span> <a href="sample.html" data-i18n>Read the sample session</a></p>
+    </noscript>
+    <p class="language-unavailable" id="language-unavailable" role="status" hidden data-i18n>The selected language is unavailable. This page is shown in English.</p>
+    <header class="page-header">
+      <h1 data-i18n>Service board</h1>
+      <span class="demo-date"><span data-i18n>Fixed demo day for rehearsal</span> <time id="session-date"></time></span>
+  </header>
+    <p class="notice" id="storage-note" role="status"></p>
+    <section class="notice sync-status" id="cloud-status" aria-label="Database sync" hidden data-i18n-aria-label>
+      <p id="cloud-message" role="status" tabindex="-1"></p>
+      <div class="sync-actions">
+        <button class="text-button" id="cloud-retry" type="button" hidden data-i18n>Retry sync</button>
+        <button class="text-button" id="cloud-browser" type="button" hidden data-i18n>Save browser copy</button>
+        <button class="text-button" id="cloud-database" type="button" hidden data-i18n>Load database copy</button>
+      </div>
+    </section>
+
+    <div class="workbench">
+      <section class="plate-section" aria-labelledby="plate-title">
+        <h2 class="visually-hidden" id="plate-title" data-i18n>Serving plate</h2>
+        <dl class="plate">
+          <div class="well well-full">
+            <dt data-i18n>Full portions</dt>
+            <dd><span id="full-count">–</span><span class="tally" id="plate-tally" aria-hidden="true" hidden></span></dd>
+          </div>
+          <div class="well well-partial"><dt data-i18n>Partial</dt><dd id="partial-count">–</dd></div>
+          <div class="well well-missed"><dt data-i18n>Missed</dt><dd id="missed-count">–</dd></div>
+          <div class="well well-unlogged"><dt data-i18n>No meal record</dt><dd id="unlogged-count">–</dd></div>
+        </dl>
+        <div class="portion-slip">
+          <dl class="portion-counts">
+            <div><dt data-i18n>Cooked and recorded</dt><dd id="prepared-count">–</dd></div>
+            <div><dt data-i18n>Left to confirm</dt><dd id="remaining-count">–</dd></div>
+          </dl>
+          <p id="prep-note" hidden><span id="prep-message"></span> <a href="register.html#meal-planning" data-i18n>Record cooked portions</a> <a href="planner.html" data-i18n>Kitchen planner (optional)</a></p>
+        </div>
+      </section>
+
+      <section class="ledger" aria-labelledby="ledger-title">
+      <div class="workspace-loading" role="status" hidden><span data-i18n>Loading meal records…</span><span aria-hidden="true"></span><span aria-hidden="true"></span></div>
+        <header class="ledger-heading">
+          <div class="ledger-title-line">
+            <h2 id="ledger-title" tabindex="-1" data-i18n>Children present</h2>
+            <p class="present-count"><span id="present-count">–</span><span class="visually-hidden" data-i18n> present</span></p>
+          </div>
+          <p id="ledger-instruction" hidden data-i18n>Select children after serving their full portions.</p>
+        </header>
+        <div id="empty-ledger" class="empty-ledger" hidden>
+          <p data-i18n>No children are marked present for this session.</p>
+          <a href="register.html" data-i18n>Mark attendance in the register</a>
+        </div>
+        <form id="full-form" hidden>
+          <fieldset aria-describedby="ledger-instruction selection-note">
+            <legend class="visually-hidden" data-i18n>Children served a full portion</legend>
+            <button class="text-button select-everyone" id="select-everyone" type="button" aria-controls="serving-list" aria-disabled="true" data-i18n>Select everyone present</button>
+            <ul class="serving-list" id="serving-list" role="list"></ul>
+          </fieldset>
+          <div class="confirmation" id="confirmation">
+            <p id="selection-note" role="status" aria-atomic="true"></p>
+            <button class="button" id="confirm-full" type="submit" disabled data-i18n>Confirm full portions</button>
+          </div>
+        </form>
+        <p class="feedback" id="meal-feedback" role="status" aria-atomic="true"></p>
+      </section>
+    </div>
+
+    <section class="receipt" aria-labelledby="receipt-title">
+      <header class="receipt-heading">
+        <div>
+          <h2 id="receipt-title" data-i18n>Session receipt</h2>
+          <p id="recovery-summary"></p>
+        </div>
+        <button class="text-button export-button" id="export-receipt" type="button" disabled>
+          <span class="download-mark" aria-hidden="true"></span><span data-i18n>Download receipt CSV</span>
+        </button>
+        <label class="receipt-language"><input id="english-receipt" type="checkbox"> <span data-i18n>Use English in the CSV</span></label>
+      </header>
+      <ul class="receipt-list" id="receipt-list" role="list" aria-label="Meal gaps closed today" hidden data-i18n-aria-label></ul>
+    </section>
+  </main>
+
+  <template id="serving-row">
+    <li class="serving-row">
+      <label class="serve-check">
+        <input type="checkbox" name="full-portion">
+        <span class="check-name visually-hidden"></span>
+      </label>
+      <div class="child-details">
+        <strong class="child-name"></strong>
+        <p class="child-outcome"><span class="status-mark" aria-hidden="true"></span><span class="outcome-text"></span></p>
+      </div>
+      <button class="text-button gap-button" type="button"></button>
+    </li>
+  </template>
+
+  <dialog class="gap-dialog" id="gap-dialog" aria-labelledby="gap-title">
+    <form id="gap-form">
+      <h2 id="gap-title" data-i18n>Record a meal gap</h2>
+      <p id="gap-child"></p>
+      <fieldset class="dialog-field" id="gap-outcome">
+        <legend data-i18n>Portion served</legend>
+        <div class="quick-choices">
+          <label><input type="radio" name="outcome" value="partial" required><span data-i18n>Partial portion</span></label>
+          <label><input type="radio" name="outcome" value="missed"><span data-i18n>Missed meal</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="dialog-field" id="gap-reason">
+        <legend data-i18n>Reason (optional)</legend>
+        <div class="quick-choices">
+          <label><input type="radio" name="reason" value="stock"><span data-i18n>Too few portions prepared</span></label>
+          <label><input type="radio" name="reason" value="late"><span data-i18n>Meal was delayed</span></label>
+          <label><input type="radio" name="reason" value="delivery"><span data-i18n>Supply did not arrive</span></label>
+          <label><input type="radio" name="reason" value="other"><span data-i18n>Other</span></label>
+          <label><input type="radio" name="reason" value="" checked><span data-i18n>No reason given</span></label>
+        </div>
+      </fieldset>
+      <p id="gap-error" class="feedback" role="alert"></p>
+      <div class="dialog-actions">
+        <button class="button" type="submit" data-i18n>Save meal gap</button>
+        <button class="text-button" id="cancel-gap" type="button" data-i18n>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

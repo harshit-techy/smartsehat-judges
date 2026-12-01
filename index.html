@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F1F7F3">
+  <meta name="description" content="SmartSehat helps Anganwadi workers use attendance and pantry stock to plan meals, record servings and follow up when a child misses a full portion.">
+  <title data-i18n>SmartSehat | Meal planning and service for Anganwadis</title>
+  <link rel="canonical" href="https://centrebook-medcoders.vercel.app/">
+  <link rel="icon" href="assets/centrebook-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/ortica-linear-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="workspace.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="i18n.js" defer></script>
+  <script src="pwa.js" defer></script>
+</head>
+<body>
+  <header class="site-header page-width">
+    <img src="assets/centrebook-mark.svg" alt="" width="36" height="36">
+    <span>SmartSehat</span>
+    <small class="demo-note" data-i18n>Fictional demo data</small>
+    <label class="workspace-language" hidden>
+      <span data-i18n>Language</span>
+      <select id="language-picker">
+        <option value="en" lang="en">English</option>
+        <option value="or" lang="or">ଓଡ଼ିଆ</option>
+        <option value="hi" lang="hi">हिन्दी</option>
+      </select>
+    </label>
+  </header>
+
+  <main class="page-width">
+    <noscript><p class="workspace-fallback"><span data-i18n>Read the example with JavaScript off.</span> <a href="sample.html" data-i18n>Read the sample session</a></p></noscript>
+    <div class="workspace-update" id="workspace-update" role="status" hidden>
+      <span data-i18n>New version ready</span>
+      <button type="button" data-i18n>Reload to update</button>
+    </div>
+    <p class="language-unavailable" id="language-unavailable" role="status" hidden data-i18n>The selected language is unavailable. This page is shown in English.</p>
+    <header class="hero">
+      <h1 data-i18n>Anganwadi workers use roll call to catch due checks and meal gaps</h1>
+      <p data-i18n>See what each child needs today.</p>
+      <a class="demo-link" href="dashboard.html" data-i18n>Open the SmartSehat demo</a>
+    </header>
+
+    <div class="product-information">
+      <section class="prose-section" aria-labelledby="what-title">
+        <h2 id="what-title" data-i18n>What it does</h2>
+        <div>
+          <p data-i18n>At roll call, the worker marks children present, and SmartSehat uses that count to show how many portions the kitchen needs to prepare for the session. The kitchen planner checks the available rice, millet, dal, vegetables and oil against the quantities for each sample recipe, then shows how many complete portions each menu can provide.</p>
+          <p data-i18n>If the pantry falls short, the planner gives the missing quantities in grams so staff can decide whether to change the menu or restock it. Saving a batch updates the prepared count and deducts the ingredients, then the service board lets staff record the outcome for each child after the meal.</p>
+        </div>
+      </section>
+
+      <section class="prose-section" aria-labelledby="who-title">
+        <h2 id="who-title" data-i18n>Who it is for</h2>
+        <div>
+          <p data-i18n>SmartSehat is designed for Anganwadi workers who take attendance, keep growth records and help oversee meal service, as well as kitchen staff who need a portion count. A worker can mark a child present, see whether a height or weight check is due, and open earlier measurements to review what was recorded at previous visits.</p>
+          <p data-i18n>When a child receives a partial portion or misses a meal, staff can record what happened and choose a reason such as a delayed meal or too few portions prepared. The demo uses three fictional children, sample pantry quantities and dated growth records, so teams can try a full session before deciding whether it fits their centre.</p>
+        </div>
+      </section>
+
+      <section class="prose-section" aria-labelledby="why-title">
+        <h2 id="why-title" data-i18n>Why use it instead of a spreadsheet?</h2>
+        <div>
+          <p data-i18n>A spreadsheet can record attendance, stock and meals, but staff have to connect those totals themselves when a child arrives late or the available ingredients change. SmartSehat uses the same attendance and pantry records to recalculate the next batch in the planner, and it keeps planned, prepared and confirmed portions visible as separate counts on the dashboard.</p>
+          <p data-i18n>If staff later confirm that a child received a full portion, the session receipt keeps the first logged gap and its reason alongside the final outcome. Staff can download the receipt as a CSV to review who was served, see which gaps closed that day and identify children whose meals still need to be logged.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

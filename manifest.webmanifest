@@ -1,0 +1,15 @@
+{
+  "id": "./dashboard.html",
+  "name": "SmartSehat Anganwadi Workspace",
+  "short_name": "SmartSehat",
+  "start_url": "./dashboard.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F1F7F3",
+  "theme_color": "#F1F7F3",
+  "icons": [
+    { "src": "assets/centrebook-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/centrebook-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/centrebook-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

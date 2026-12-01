@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F1F7F3">
+  <title data-i18n>Sample session | SmartSehat</title>
+  <link rel="icon" href="assets/centrebook-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="workspace.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="i18n.js" defer></script>
+  <script src="pwa.js" defer></script>
+</head>
+<body>
+  <header class="site-header page-width">
+    <img src="assets/centrebook-mark.svg" alt="" width="36" height="36">
+    <a href="index.html">SmartSehat</a>
+    <label class="workspace-language" hidden>
+      <span data-i18n>Language</span>
+      <select id="language-picker">
+        <option value="en" lang="en">English</option>
+        <option value="or" lang="or">ଓଡ଼ିଆ</option>
+        <option value="hi" lang="hi">हिन्दी</option>
+      </select>
+    </label>
+  </header>
+  <main class="page-width">
+    <div class="workspace-update" id="workspace-update" role="status" hidden>
+      <span data-i18n>New version ready</span>
+      <button type="button" data-i18n>Reload to update</button>
+    </div>
+    <p class="language-unavailable" id="language-unavailable" role="status" hidden data-i18n>The selected language is unavailable. This page is shown in English.</p>
+    <h1 data-i18n>Sample session</h1>
+    <p class="demo-date" data-i18n>26 November 2026. Fixed demo day for rehearsal.</p>
+    <p data-i18n>Fictional demo data. This page shows the example after roll call, using the starting pantry.</p>
+    <dl>
+      <dt data-i18n>Children present</dt><dd>3</dd>
+      <dt data-i18n>Growth checks due</dt><dd>2</dd>
+      <dt data-i18n>Portions possible with rice and dal</dt><dd>2</dd>
+      <dt data-i18n>Portions possible with a mixed menu</dt><dd>3</dd>
+    </dl>
+    <p data-i18n>Before staff log a meal, all three children have no meal record. Saving a batch records preparation. Staff confirm each full serving after the meal.</p>
+    <p><a href="dashboard.html" data-i18n>Open the interactive dashboard</a></p>
+  </main>
+</body>
+</html>

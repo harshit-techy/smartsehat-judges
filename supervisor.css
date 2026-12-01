@@ -1,0 +1,234 @@
+@font-face {
+  font-family: Ortica;
+  src: url("assets/ortica-linear-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --ink: #123b35;
+  --paper: #f1f7f3;
+  --surface: #e4efe7;
+  --line: #c9dbcf;
+  --muted: #426458;
+  --citron: #daee83;
+  --focus: #a02c1a;
+  --display: Ortica, Georgia, serif;
+  font: 100%/1.5 system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, p { margin: 0; }
+a, button, select { color: inherit; }
+button, select { font: inherit; }
+button:not([aria-disabled="true"]), select { cursor: pointer; }
+[hidden] { display: none !important; }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  top: .75rem;
+  left: .75rem;
+  padding: .65rem 1rem;
+  transform: translateY(-200%);
+  background: var(--citron);
+}
+
+.skip-link:focus { transform: none; }
+
+.shell {
+  width: min(calc(100% - 2 * clamp(1rem, 4.4vw, 4rem)), 76rem);
+  margin-inline: auto;
+}
+
+.site-header { background: var(--surface); }
+
+.masthead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem clamp(.7rem, 3vw, 2.5rem);
+  padding-block: .65rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  text-decoration: none;
+  font: 1.8rem/1.2 var(--display);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem .35rem;
+}
+
+nav a, .demo-note {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .875rem;
+}
+
+nav a {
+  padding: .25rem .65rem;
+  border-radius: 4px 13px 4px 4px;
+  text-decoration: none;
+  font-weight: 650;
+}
+
+nav a:hover { background: #d4e7db; }
+nav a[aria-current] { background: var(--ink); color: var(--paper); }
+.demo-note { margin-inline-start: auto; color: var(--muted); text-underline-offset: .18em; }
+
+main { padding-block: clamp(1.4rem, 4.2vw, 3.6rem) 3.25rem; }
+main:focus { outline: none; }
+h1 { font: 400 clamp(2.65rem, 7vw, 5.2rem)/1.05 var(--display); }
+h2 { font: 400 1.85rem/1.18 var(--display); }
+.intro { margin-top: .55rem; color: var(--muted); }
+noscript p { padding-block: 1.25rem; }
+
+.support-summary {
+  display: grid;
+  grid-template-columns: minmax(9.5rem, .33fr) minmax(0, 1fr);
+  margin-top: 1.7rem;
+  border-radius: .45rem 1.8rem .45rem .45rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.report-day, .first-centre { padding: clamp(.9rem, 3vw, 1.55rem); }
+
+.report-day {
+  align-self: stretch;
+  border-radius: .45rem 1.1rem .45rem .45rem;
+  background: var(--citron);
+  color: var(--ink);
+}
+
+.report-day label, .first-centre h2 { font: 650 .9rem/1.33 system-ui, sans-serif; }
+.report-day label { display: block; }
+
+.report-day select {
+  width: 100%;
+  min-height: 44px;
+  margin-top: .45rem;
+  border: 1px solid var(--muted);
+  border-radius: .4rem;
+  padding: .3rem .45rem;
+  background: var(--paper);
+}
+
+#priority-centre {
+  margin-block: .25rem;
+  font: 400 clamp(1.6rem, 4vw, 2.55rem)/1.13 var(--display);
+}
+
+#priority-reason { color: #deebe1; }
+
+.coverage, .review { margin-top: clamp(1.8rem, 4vw, 2.65rem); }
+.table-scroll { overflow-x: auto; margin-block: .35rem; }
+.table-scroll:focus-visible { outline-offset: -3px; }
+table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+.coverage table { min-width: 46rem; }
+
+.table-order { margin-block: .4rem .65rem; color: var(--muted); }
+.scroll-hint { color: var(--muted); font-size: .84rem; }
+
+th, td {
+  padding: .72rem .75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+thead { background: var(--surface); }
+thead th { font-size: .84rem; line-height: 1.3; }
+thead th:first-child { border-top-left-radius: .4rem; }
+thead th:last-child { border-top-right-radius: .85rem; }
+tbody tr { border-bottom: 1px solid var(--line); }
+tbody td { font-variant-numeric: tabular-nums; }
+tbody :is(small, td span) { display: block; }
+tbody small { color: var(--muted); font-size: .82rem; font-weight: 400; }
+.coverage tbody tr:first-child { background: #e9f1dc; }
+.coverage th:first-child { width: 32%; }
+
+.centre-links { display: flex; flex-wrap: wrap; gap: 0 .75rem; }
+
+.centre-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  font-size: .78rem;
+  text-underline-offset: .2em;
+}
+
+.centre-links a:hover, .demo-note:hover { color: #244d13; }
+
+.metric-note, .review p, .privacy p { color: var(--muted); font-size: .9rem; }
+.metric-note { margin-top: .35rem; }
+.review p { margin-block: .45rem .8rem; }
+.review table { max-width: 42rem; }
+#review-empty { font-weight: 650; }
+
+.privacy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: .6rem 1rem;
+  margin-top: 2rem;
+  padding: 1rem clamp(.95rem, 3vw, 1.5rem);
+  border-radius: .4rem 1.25rem .4rem .4rem;
+  background: var(--surface);
+}
+
+.privacy h2 { font-size: 1.45rem; }
+.privacy p { max-width: 54ch; margin-top: .3rem; }
+
+.privacy button {
+  padding: .5rem .75rem;
+  min-height: 44px;
+  border: 1px solid var(--muted);
+  border-radius: .4rem;
+  background: var(--paper);
+  font-weight: 650;
+}
+
+.privacy button:hover:not([aria-disabled="true"]) { background: #d4e7db; }
+#erase-status { grid-column: 1 / -1; margin: 0; min-height: 1.35em; }
+#erase-status:empty { min-height: 0; }
+
+@media (max-width: 56rem) {
+  nav { width: 100%; }
+  .demo-note { margin-inline-start: 0; }
+}
+
+@media (max-width: 32rem) {
+  .brand { font-size: 1.5rem; }
+  .brand img { width: 30px; height: 30px; }
+  nav a, .demo-note { font-size: .8rem; }
+  nav a { padding-inline: .45rem; }
+  .support-summary, .privacy { grid-template-columns: 1fr; }
+  .report-day select { width: min(100%, 14rem); }
+  .privacy button { justify-self: start; }
+  .review th, .review td { padding-inline: .45rem; }
+}
+
+@media (forced-colors: active) {
+  nav a[aria-current] { border: 1px solid currentColor; }
+}

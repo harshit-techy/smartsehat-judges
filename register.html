@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F1F7F3">
+  <meta name="description" content="An Anganwadi register for attendance, growth checks, meal follow-ups and ration planning.">
+  <title data-i18n>SmartSehat | Today at the Centre</title>
+  <link rel="icon" href="assets/centrebook-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="i18n.js" defer></script>
+  <script src="pwa.js" defer></script>
+  <script src="kitchen-model.js" defer></script>
+  <script src="growth-lms.js" defer></script>
+  <script src="growth-standards.js" defer></script>
+  <script src="centrebook-data.js" defer></script>
+  <script src="cloud-sync.js" defer></script>
+  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="workspace.css">
+</head>
+<body class="register-page">
+  <a class="skip-link" href="#main" data-i18n>Skip to the register</a>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <span class="brand-name">SmartSehat</span>
+          <span class="brand-description" data-i18n>Fictional demo data</span>
+        </div>
+      </a>
+      <nav class="site-nav" aria-label="SmartSehat sections" data-i18n-aria-label>
+        <a href="dashboard.html" data-i18n>Dashboard</a>
+        <a href="register.html" aria-current="page" data-i18n>Register</a>
+        <a href="planner.html" data-i18n>Kitchen planner</a>
+        <a href="service.html" data-i18n>Service board</a>
+        <a href="supervisor.html" data-i18n>Demo: supervisor view</a>
+      </nav>
+      <button class="reset-button" id="reset-demo" type="button" data-i18n>Reset demo</button>
+    <label class="workspace-language" hidden>
+      <span data-i18n>Language</span>
+      <select id="language-picker">
+        <option value="en" lang="en">English</option>
+        <option value="or" lang="or">ଓଡ଼ିଆ</option>
+        <option value="hi" lang="hi">हिन्दी</option>
+      </select>
+    </label>
+    </div>
+  </header>
+
+  <main class="shell" id="main" tabindex="-1">
+    <div class="workspace-update" id="workspace-update" role="status" hidden>
+      <span data-i18n>New version ready</span>
+      <button type="button" data-i18n>Reload to update</button>
+    </div>
+    <p class="workspace-status" id="workspace-status" role="status" hidden></p>
+    <noscript>
+      <p class="workspace-fallback"><span data-i18n>This read-only sample is available with JavaScript off. Turn it on to mark attendance, save records, or change language.</span> <a href="sample.html" data-i18n>Read the sample session</a></p>
+    </noscript>
+    <p class="language-unavailable" id="language-unavailable" role="status" hidden data-i18n>The selected language is unavailable. This page is shown in English.</p>
+    <section class="masthead" aria-labelledby="page-title">
+      <div class="masthead-inner">
+        <div class="masthead-copy">
+          <h1 id="page-title" data-i18n>Today’s register</h1>
+          <p data-i18n>Roll call triggers everything due today.</p>
+        </div>
+        <div class="session-date">
+          <span class="demo-date" data-i18n>Fixed demo day for rehearsal</span>
+          <time datetime="2026-11-26" id="session-date">Thu, 26 Nov 2026</time>
+        </div>
+      </div>
+    </section>
+
+    <section class="attention-panel" id="meal-attention" aria-labelledby="attention-title" hidden>
+      <div class="attention-head">
+        <h2 id="attention-title" data-i18n>Meal alerts</h2>
+        <p data-i18n>Missed meals and repeated gaps for children who are here today.</p>
+      </div>
+      <ul class="attention-items" id="attention-items"></ul>
+    </section>
+
+    <div class="register-grid">
+      <section class="register" aria-labelledby="register-title">
+      <div class="workspace-loading" role="status" hidden><span data-i18n>Loading attendance…</span><span aria-hidden="true"></span><span aria-hidden="true"></span></div>
+        <div class="register-head">
+          <h2 id="register-title" data-i18n>Attendance register</h2>
+          <p id="register-summary" data-i18n>3 children in this centre</p>
+        </div>
+        <div class="register-controls">
+          <button type="button" class="primary-button" id="mark-all-present" aria-controls="roster" hidden data-i18n>Mark all present</button>
+          <div class="view-controls" role="group" aria-label="Filter children" data-i18n-aria-label>
+            <button type="button" class="view-button" data-view="all" aria-pressed="true" aria-controls="roster" data-i18n>All children</button>
+            <button type="button" class="view-button" data-view="attention" aria-pressed="false" aria-controls="roster" data-i18n>Needs attention</button>
+          </div>
+        </div>
+        <div class="roster-heading" aria-hidden="true">
+          <span data-i18n>Child</span><span data-i18n>Attendance</span><span data-i18n>Visit actions</span>
+        </div>
+        <div id="roster"></div>
+        <p class="work-empty roster-empty" id="roster-empty" hidden data-i18n>No children need attention right now. Mark a child present to see any due actions.</p>
+      </section>
+
+      <aside class="worklist" aria-labelledby="worklist-title">
+        <div class="worklist-head">
+          <h2 id="worklist-title" data-i18n>Ready today</h2>
+          <p data-i18n>Due actions for children who are present.</p>
+        </div>
+        <dl class="work-counts">
+          <div><dt data-i18n>Present</dt><dd id="present-count">0</dd></div>
+          <div><dt data-i18n>Growth due</dt><dd id="growth-count">0</dd></div>
+          <div><dt data-i18n>Meal follow-ups</dt><dd id="meal-count">0</dd></div>
+        </dl>
+        <div class="work-items" id="work-items"></div>
+        <p class="work-empty" id="work-empty" data-i18n>Mark a child present to see any actions due for their visit.</p>
+        <p class="worklist-footer" id="pending-note" hidden></p>
+      </aside>
+    </div>
+    <section class="meal-section" id="meal-planning" aria-labelledby="meal-planning-title" tabindex="-1">
+      <div class="meal-section-head">
+        <h2 id="meal-planning-title" data-i18n>Portion record</h2>
+        <p data-i18n>Check how many portions are needed and record how many were cooked.</p>
+      </div>
+      <div class="meal-layout">
+        <section class="ration-ticket" aria-labelledby="ration-title">
+          <h3 id="ration-title" data-i18n>Record cooked portions</h3>
+          <p id="ration-unmarked" data-i18n>Attendance still needs to be marked for 3 children.</p>
+          <dl class="ration-tally">
+            <div><dt data-i18n>Portions needed</dt><dd id="ration-needed">0</dd></div>
+            <div><dt data-i18n>Cooked and recorded</dt><dd id="ration-prepared" data-i18n>Not saved</dd></div>
+          </dl>
+          <p class="ration-status" id="ration-status" data-state="idle" role="status" data-i18n>Enter how many portions the centre cooked.</p>
+
+          <form class="ration-form" id="ration-form">
+            <div class="field">
+              <label for="prepared-portions" data-i18n>Portions cooked</label>
+              <input type="number" id="prepared-portions" name="portions" min="0" max="999" step="1" inputmode="numeric">
+            </div>
+            <button class="primary-button" type="submit" data-i18n>Save count</button>
+            <p class="form-error" id="ration-error" role="alert" hidden></p>
+          </form>
+
+          <p class="ration-planner-link"><a href="planner.html" data-i18n>Plan a batch (optional)</a> <a href="service.html" data-i18n>Confirm servings</a></p>
+        </section>
+
+        <section class="meal-reference" aria-labelledby="meal-reference-title">
+          <h3 id="meal-reference-title" data-i18n>Meal reference</h3>
+          <p data-i18n>Example portion with about 500 kcal. Rounded estimates for this example are shown separately from the planner’s sample menus.</p>
+          <dl class="meal-macros">
+            <div><dt data-i18n>Carbs</dt><dd>75 g</dd></div>
+            <div><dt data-i18n>Protein</dt><dd>15 g</dd></div>
+            <div><dt data-i18n>Fat</dt><dd>16 g</dd></div>
+          </dl>
+          <div class="meal-source" id="nutrition-benchmarks">
+            <p><strong data-i18n>Centre food standard, ages 3–6.</strong> <a href="https://egazette.gov.in/WriteReadData/2013/E_29_2013_429.pdf#page=16" data-i18n>India’s National Food Security Act</a> <span data-i18n>sets 500 kcal and 12–15 g protein for the morning snack and hot cooked meal together.</span></p>
+            <p><strong data-i18n>Whole-day reference, ages 4–18.</strong> <a href="https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-macronutrients.html#tbl2" data-i18n>Dietary Reference Intakes</a> <span data-i18n>give 45–65% of energy from carbs, 10–30% from protein and 25–35% from fat for this age group.</span></p>
+          </div>
+          <div class="meal-coverage">
+            <h4 data-i18n>Meals logged today</h4>
+            <p data-i18n>For children marked present.</p>
+            <dl class="meal-macros">
+              <div><dt data-i18n>Full</dt><dd id="meal-full">0</dd></div>
+              <div><dt data-i18n>Partial</dt><dd id="meal-partial">0</dd></div>
+              <div><dt data-i18n>Missed</dt><dd id="meal-missed">0</dd></div>
+              <div><dt data-i18n>Unrecorded</dt><dd id="meal-unlogged">0</dd></div>
+            </dl>
+          </div>
+        </section>
+      </div>
+    </section>
+    <p class="form-error storage-note" id="storage-note" role="status" hidden></p>
+    <div class="cloud-status" id="cloud-status" hidden>
+      <p id="cloud-message" role="status"></p>
+      <div class="cloud-actions">
+        <button class="text-button" id="cloud-retry" type="button" hidden data-i18n>Retry sync</button>
+        <button class="text-button" id="cloud-browser" type="button" hidden data-i18n>Save browser copy</button>
+        <button class="text-button" id="cloud-database" type="button" hidden data-i18n>Load database copy</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span data-i18n>Fictional children and sample records</span>
+  </footer>
+
+  <dialog class="dialog" id="visit-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="dialog-title"></h2>
+        <p id="dialog-description"></p>
+      </div>
+      <div class="dialog-body" id="dialog-body"></div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-atomic="true"></div>
+  <div class="visually-hidden" id="attendance-feedback" role="status" aria-atomic="true"></div>
+
+  <template id="child-row-template">
+    <article class="child-row">
+      <div class="child-profile">
+        <button type="button" class="child-name"></button>
+        <small class="child-meta"></small>
+      </div>
+      <fieldset class="attendance">
+        <legend class="visually-hidden"></legend>
+        <button type="button" class="attendance-button" data-status="present" aria-pressed="false" data-i18n>Present</button>
+        <button type="button" class="attendance-button" data-status="absent" aria-pressed="false" data-i18n>Absent</button>
+        <button type="button" class="attendance-button" data-status="unmarked" aria-pressed="false" data-i18n>Not marked</button>
+      </fieldset>
+      <div class="child-actions">
+        <p class="row-status"></p>
+        <div class="row-buttons"></div>
+      </div>
+    </article>
+  </template>
+
+  <template id="growth-form-template">
+    <form id="growth-form">
+      <div class="form-grid">
+        <div class="field">
+          <label for="height" data-i18n>Height (cm)</label>
+          <input type="number" id="height" name="height" step="any" min="0" inputmode="decimal" required autofocus>
+        </div>
+        <div class="field">
+          <label for="weight" data-i18n>Weight (kg)</label>
+          <input type="number" id="weight" name="weight" step="any" min="0" inputmode="decimal" required>
+        </div>
+      </div>
+      <p id="growth-screening-result" class="growth-screening-result" role="status" aria-atomic="true"></p>
+      <p class="growth-safety" data-i18n>Screening aid. Not a diagnosis. Follow your programme's referral protocol.</p>
+      <p class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="primary-button" type="submit" aria-describedby="growth-screening-result" data-i18n>Save check</button>
+        <button class="text-button" type="button" data-close data-i18n>Cancel</button>
+      </div>
+    </form>
+  </template>
+
+  <template id="meal-form-template">
+    <form id="meal-form">
+      <div class="field">
+        <label for="meal-outcome" data-i18n>Portion served</label>
+        <select id="meal-outcome" name="outcome" required autofocus>
+          <option value="" selected disabled data-i18n>Select a portion</option>
+          <option value="full" data-i18n>Full portion</option>
+          <option value="partial" data-i18n>Partial portion</option>
+          <option value="missed" data-i18n>No portion served</option>
+        </select>
+      </div>
+      <div class="field meal-reason" id="meal-reason-field" hidden>
+        <label for="meal-reason" data-i18n>Reason for the gap (optional)</label>
+        <select id="meal-reason" name="reason" disabled>
+          <option value="" data-i18n>Select a reason</option>
+          <option value="stock" data-i18n>Too few portions prepared</option>
+          <option value="late" data-i18n>Meal was delayed</option>
+          <option value="delivery" data-i18n>Supply did not arrive</option>
+          <option value="other" data-i18n>Other</option>
+        </select>
+      </div>
+      <p class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="primary-button" type="submit" data-i18n>Save meal outcome</button>
+        <button class="text-button" type="button" data-close data-i18n>Cancel</button>
+      </div>
+    </form>
+  </template>
+
+  <template id="reset-template">
+    <div class="dialog-actions">
+      <button class="primary-button" type="button" data-confirm-reset data-i18n>Reset demo</button>
+      <button class="text-button" type="button" data-close autofocus data-i18n>Keep working</button>
+    </div>
+  </template>
+</body>
+</html>

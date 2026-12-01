@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F1F7F3">
+  <title data-i18n>Offline | SmartSehat</title>
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="workspace.css">
+  <link rel="icon" href="assets/centrebook-mark.svg" type="image/svg+xml">
+  <script src="i18n.js" defer></script>
+</head>
+<body>
+  <header class="site-header page-width">
+    <img src="assets/centrebook-mark.svg" alt="" width="36" height="36">
+    <span>SmartSehat</span>
+    <label class="workspace-language" hidden>
+      <span data-i18n>Language</span>
+      <select id="language-picker">
+        <option value="en" lang="en">English</option>
+        <option value="or" lang="or">ଓଡ଼ିଆ</option>
+        <option value="hi" lang="hi">हिन्दी</option>
+      </select>
+    </label>
+  </header>
+  <main class="page-width">
+    <p class="language-unavailable" id="language-unavailable" role="status" hidden data-i18n>The selected language is unavailable. This page is shown in English.</p>
+    <h1 data-i18n>This page is unavailable offline</h1>
+    <p data-i18n>Your saved demo workspace opens from the dashboard. The read-only sample is also available.</p>
+    <p><a href="dashboard.html" data-i18n>Open the interactive dashboard</a></p>
+    <p><a href="sample.html" data-i18n>Read the sample session</a></p>
+  </main>
+</body>
+</html>

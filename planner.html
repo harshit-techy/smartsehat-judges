@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F1F7F3">
+  <meta name="description" content="Plan and save the Anganwadi kitchen’s meal batches from attendance and pantry stock.">
+  <title data-i18n>Kitchen planner | SmartSehat</title>
+  <link rel="icon" href="assets/centrebook-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="planner.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="i18n.js" defer></script>
+  <script src="pwa.js" defer></script>
+  <script src="kitchen-model.js" defer></script>
+  <script src="centrebook-data.js" defer></script>
+  <script src="cloud-sync.js" defer></script>
+  <script src="planner.js" defer></script>
+  <link rel="stylesheet" href="workspace.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n>Skip to the kitchen planner</a>
+  <header class="rail">
+    <a class="brand" href="index.html">
+      <img src="assets/centrebook-mark.svg" width="36" height="36" alt="">
+      <span><strong>SmartSehat</strong><small data-i18n>Anganwadi workspace</small></span>
+    </a>
+    <nav class="workspace-nav" aria-label="SmartSehat workspace" data-i18n-aria-label>
+      <a href="dashboard.html"><span class="nav-icon nav-home" aria-hidden="true"></span><span data-i18n>Dashboard</span></a>
+      <a href="register.html"><span class="nav-icon nav-register" aria-hidden="true"></span><span data-i18n>Register</span></a>
+      <a href="planner.html" aria-current="page"><span class="nav-icon nav-kitchen" aria-hidden="true"></span><span data-i18n>Kitchen planner</span></a>
+      <a href="service.html"><span class="nav-icon nav-service" aria-hidden="true"></span><span data-i18n>Service board</span></a>
+      <a href="supervisor.html" data-i18n>Demo: supervisor view</a>
+    </nav>
+    <p class="rail-note"><a href="supervisor.html#demo-privacy" data-i18n>Fictional demo data</a></p>
+    <label class="workspace-language" hidden>
+      <span data-i18n>Language</span>
+      <select id="language-picker">
+        <option value="en" lang="en">English</option>
+        <option value="or" lang="or">ଓଡ଼ିଆ</option>
+        <option value="hi" lang="hi">हिन्दी</option>
+      </select>
+    </label>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="workspace-update" id="workspace-update" role="status" hidden>
+      <span data-i18n>New version ready</span>
+      <button type="button" data-i18n>Reload to update</button>
+    </div>
+    <p class="workspace-status" id="workspace-status" role="status" hidden></p>
+    <noscript>
+      <p class="workspace-fallback"><span data-i18n>This read-only sample is available with JavaScript off. Turn it on to mark attendance, save records, or change language.</span> <a href="sample.html" data-i18n>Read the sample session</a></p>
+    </noscript>
+    <p class="language-unavailable" id="language-unavailable" role="status" hidden data-i18n>The selected language is unavailable. This page is shown in English.</p>
+    <header class="page-heading">
+      <h1 data-i18n>Kitchen planner</h1>
+      <p data-i18n>Optional helper to plan the next batch from today’s attendance and pantry stock.</p>
+      <span class="demo-date"><span data-i18n>Fixed demo day for rehearsal</span> <time id="session-date"></time></span>
+    </header>
+    <p class="notice" id="load-error" role="alert" hidden></p>
+    <div id="kitchen-workspace" hidden>
+      <section class="attendance" aria-label="Session attendance and portions" data-i18n-aria-label>
+        <dl class="attendance-counts">
+          <div><dt data-i18n>Present</dt><dd id="present-count">0</dd></div>
+          <div><dt data-i18n>Cooked and recorded</dt><dd id="prepared-count">0</dd></div>
+          <div><dt data-i18n>Still needed</dt><dd id="needed-count">0</dd></div>
+        </dl>
+        <div class="attendance-actions">
+          <p id="attendance-note" hidden></p>
+          <a class="text-link" href="register.html" data-i18n>Open register</a>
+        </div>
+        <div class="scenario" id="scenario-choice" hidden>
+          <label for="scenario"><input id="scenario" type="checkbox"> <span id="scenario-label" data-i18n>Preview an enrolled-children scenario</span></label>
+        </div>
+      </section>
+
+      <div class="planning-grid">
+        <div class="bench">
+          <div class="menu-control">
+            <label for="menu" data-i18n>Menu</label>
+            <select id="menu" name="menu">
+              <option value="mixed" data-i18n>Mixed menu</option>
+              <option value="rice-dal" data-i18n>Rice &amp; dal only</option>
+              <option value="millet-dal" data-i18n>Millet &amp; dal only</option>
+            </select>
+          </div>
+
+          <section class="pantry" aria-labelledby="pantry-title">
+            <header class="pantry-heading">
+              <h2 id="pantry-title" data-i18n>Pantry stock</h2>
+              <p data-i18n>Available grams before cooking</p>
+            </header>
+            <form id="pantry-form">
+              <div class="stock-fields" id="stock-fields"></div>
+              <div class="pantry-actions">
+                <button class="button" id="save-pantry" type="submit" disabled data-i18n>Save pantry</button>
+                <button class="text-button" id="discard-pantry" type="button" hidden data-i18n>Discard edits</button>
+              </div>
+              <p class="feedback" id="pantry-feedback" role="status" tabindex="-1"></p>
+            </form>
+          </section>
+          <details class="recipe-reference">
+            <summary data-i18n>Recipe quantities</summary>
+            <p data-i18n>Illustrative raw quantities per portion.</p>
+            <table class="stock-table">
+              <caption class="visually-hidden" data-i18n>Grams per portion by recipe</caption>
+              <thead><tr id="recipe-head"><th scope="col" data-i18n>Ingredient</th></tr></thead>
+              <tbody id="recipe-rows"></tbody>
+            </table>
+          </details>
+        </div>
+
+        <div class="docket-stack">
+          <section class="docket" aria-labelledby="docket-title">
+            <header class="docket-heading">
+              <h2 id="docket-title" data-i18n>Prep docket</h2>
+            </header>
+            <div class="coverage" id="coverage" data-tone="idle">
+              <p class="coverage-title" id="coverage-title"></p>
+              <p class="coverage-note" id="coverage-note" role="status" aria-atomic="true"></p>
+              <div class="coverage-track" id="coverage-track" aria-hidden="true" hidden><span id="coverage-fill"></span></div>
+            </div>
+
+            <div class="docket-actions" id="docket-actions" hidden>
+              <button class="button button-batch" id="save-batch" type="button" aria-describedby="batch-note" disabled data-i18n>Save batch</button>
+              <p id="batch-note"></p>
+            </div>
+            <p class="batch-result feedback" id="batch-feedback" tabindex="-1" role="status"></p>
+
+            <div class="docket-lines" id="docket-lines" hidden>
+              <section class="allocation" id="allocation" aria-labelledby="allocation-title" hidden>
+                <h3 id="allocation-title" data-i18n>Batch recipes</h3>
+                <ul class="quantity-list" id="planned-batches"></ul>
+              </section>
+              <table id="stock-use" class="stock-table" hidden>
+                <caption data-i18n>Stock for this batch</caption>
+                <thead><tr><th scope="col" data-i18n>Ingredient</th><th scope="col" data-i18n>Use</th><th scope="col" data-i18n>Left</th></tr></thead>
+                <tbody id="stock-use-rows"></tbody>
+              </table>
+              <section class="restock" id="restock" aria-labelledby="restock-title" hidden>
+                <h3 id="restock-title" data-i18n>Restock for full coverage</h3>
+                <ul class="quantity-list" id="restock-list"></ul>
+                <p id="restock-batches"></p>
+              </section>
+            </div>
+
+          </section>
+          <section class="history" aria-labelledby="history-title">
+            <h2 id="history-title" data-i18n>Batch history</h2>
+            <p id="history-empty" data-i18n>Saved batches for this session will appear here.</p>
+            <ol class="history-list" id="history-list" reversed hidden></ol>
+            <a class="text-link" href="service.html" data-i18n>Confirm portions served</a>
+          </section>
+        </div>
+      </div>
+
+      <p class="notice" id="storage-note" role="status" hidden></p>
+      <div class="sync-status" id="cloud-status" hidden>
+        <p id="cloud-message" role="status"></p>
+        <div class="sync-actions">
+          <button class="text-button" id="cloud-retry" type="button" hidden data-i18n>Retry sync</button>
+          <button class="text-button" id="cloud-browser" type="button" hidden data-i18n>Save browser copy</button>
+          <button class="text-button" id="cloud-database" type="button" hidden data-i18n>Load database copy</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

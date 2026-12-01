@@ -1,0 +1,103 @@
+@font-face {
+  font-family: "Centrebook Odia";
+  src: url("assets/noto-sans-oriya.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Centrebook Hindi";
+  src: url("assets/noto-sans-devanagari.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400;
+}
+html:lang(or) { --workspace-font: "Centrebook Odia", system-ui, sans-serif; }
+html:lang(hi) { --workspace-font: "Centrebook Hindi", system-ui, sans-serif; }
+html:is(:lang(or), :lang(hi)) body {
+  font-family: var(--workspace-font);
+  --display: var(--workspace-font);
+  --serif: var(--workspace-font);
+}
+html:is(:lang(or), :lang(hi)) :is(h1, h2, h3, .brand, .brand-name, .menu-name, .stage-label) {
+  font-family: var(--workspace-font);
+  line-height: 1.35;
+}
+.workspace-language {
+  align-self: center;
+  color: #193d37;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.workspace-language select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0.35rem;
+  background: #f1f7f3;
+  color: #193d37;
+  border: 1px solid #66817a;
+  border-radius: 0.3rem;
+  font: inherit;
+}
+.workspace-language select:focus-visible,
+.workspace-update button:focus-visible {
+  outline: 3px solid #32706c;
+  outline-offset: 3px;
+}
+.workspace-language[hidden], .workspace-status[hidden], .workspace-update[hidden],
+.workspace-loading[hidden], .language-unavailable[hidden] { display: none; }
+.workspace-status, .demo-date {
+  color: #2e554d;
+  font-size: 0.85rem;
+}
+.workspace-status { display: block; margin-block: 0.25rem; }
+.demo-date { display: block; text-wrap: balance; }
+.workspace-update {
+  background: #e8f0c2;
+  color: #193d37;
+  padding: 0.5rem 0.75rem;
+  margin-block: 0.5rem;
+}
+.workspace-update button {
+  min-height: 44px;
+  padding-inline: 0.6rem;
+  color: inherit;
+  font: inherit;
+  background: #f1f7f3;
+  border: 1px solid #66817a;
+  border-radius: 0.3rem;
+}
+.workspace-loading {
+  min-height: 9rem;
+  padding: 1rem;
+  margin-block: 0.75rem;
+  border-radius: 0.3rem;
+  background: #e5efea;
+  color: #234c44;
+}
+.workspace-loading span {
+  display: block;
+  height: 0.65rem;
+  max-width: 21rem;
+  margin-block-start: 0.9rem;
+  background: #ccdcd3;
+  border-radius: 0.2rem;
+}
+.workspace-loading span:last-child { width: 55%; }
+.workspace-fallback {
+  margin-block: 1rem;
+  padding: 0.75rem;
+  background: #e5efea;
+  color: #193d37;
+}
+.workspace-fallback a { color: inherit; text-decoration: underline; }
+
+.receipt-language { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; }
+html:not(:lang(hi)):not(:lang(or)) .receipt-language { display: none; }
+
+.workspace-header-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: end; gap: 0.25rem 0.7rem; }
+.workspace-header-controls .demo-note { display: inline-flex; align-items: center; min-height: 24px; justify-self: auto; }
+@media (max-width: 38rem) {
+  .workspace-header-controls .workspace-language > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
